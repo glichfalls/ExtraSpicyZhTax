@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Command;
 
+use App\Importer\ImporterFactory;
+use App\Model\Enum\Canton;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -18,6 +20,12 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 )]
 class GenerateCommand extends Command
 {
+    public function __construct(
+        private readonly ImporterFactory $importerFactory,
+    ) {
+        parent::__construct();
+    }
+
     protected function configure(): void
     {
         $this
@@ -69,14 +77,72 @@ class GenerateCommand extends Command
             ]
         );
 
-        // TODO: Pipeline steps
-        // 1. Parse XLSX via broker-specific importer
+        // 1. Parse broker export
+        $io->section('Importing broker data');
+        try {
+            $importer = $this->importerFactory->create($broker);
+        } catch (\InvalidArgumentException $e) {
+            $io->error($e->getMessage());
+            return Command::FAILURE;
+        }
+
+        $statement = $importer->import($inputPath, $taxYear);
+        $statement->canton = Canton::from($canton);
+
+        // Override client info if provided
+        if ($input->getOption('client-number')) {
+            $statement->clients[0]->clientNumber = $input->getOption('client-number');
+        }
+        if ($input->getOption('first-name')) {
+            $statement->clients[0]->firstName = $input->getOption('first-name');
+        }
+        if ($input->getOption('last-name')) {
+            $statement->clients[0]->lastName = $input->getOption('last-name');
+        }
+
+        // Print summary
+        $totalSecurities = 0;
+        $totalPayments = 0;
+        $totalTrades = 0;
+        foreach ($statement->depots as $depot) {
+            $totalSecurities += count($depot->securities);
+            foreach ($depot->securities as $security) {
+                $totalPayments += count($security->payments);
+                $totalTrades += count($security->stocks);
+            }
+        }
+
+        $io->success(sprintf(
+            'Imported: %d securities, %d dividends, %d trades, %d cash accounts',
+            $totalSecurities,
+            $totalPayments,
+            $totalTrades,
+            count($statement->bankAccounts),
+        ));
+
+        $io->table(
+            ['#', 'Security', 'ISIN', 'Category', 'Currency', 'Qty', 'Dividends', 'Trades'],
+            array_map(function ($security) {
+                return [
+                    $security->positionId,
+                    $security->securityName,
+                    $security->isin ?? '-',
+                    $security->securityCategory->value,
+                    $security->currency,
+                    $security->taxValue?->quantity ?? '-',
+                    count($security->payments),
+                    count($security->stocks),
+                ];
+            }, $statement->depots[0]->securities ?? []),
+        );
+
+        // TODO: Next pipeline steps
         // 2. Enrich with Kursliste data (official prices, exchange rates, DA-1 rates)
         // 3. Calculate totals (withholding tax, revenue classification)
         // 4. Generate eCH-0196 XML
         // 5. Generate PDF with barcodes (or XML-only output)
 
-        $io->warning('Generation pipeline not yet implemented. Project structure is ready.');
+        $io->warning('Import complete. XML/PDF generation not yet implemented.');
 
         return Command::SUCCESS;
     }

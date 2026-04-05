@@ -1,0 +1,38 @@
+Statement,Header,Field Name,Field Value
+Statement,Data,Period,"January 1, 2024 - December 31, 2024"
+Account Information,Header,Field Name,Field Value
+Account Information,Data,Account,U1234567
+Financial Instrument Information,Header,Asset Category,Symbol,Description,Conid,Security ID,Underlying,Listing Exch,Multiplier,Type,Code
+Financial Instrument Information,Data,Stocks,AAPL,APPLE INC,265598,US0378331005,,NASDAQ,1,,
+Financial Instrument Information,Data,Stocks,NESN,NESTLE SA-REG,123456,CH0038863350,,SIX,1,,
+Financial Instrument Information,Data,Stocks,MSFT,MICROSOFT CORP,272093,US5949181045,,NASDAQ,1,,
+Open Positions,Header,DataDiscriminator,Asset Category,Currency,Symbol,Quantity,Mult,Cost Price,Cost Basis,Close Price,Value,Unrealized P/L,Code
+Open Positions,Data,Summary,Stocks,USD,AAPL,100,1,150.00,15000.00,192.53,19253.00,4253.00,
+Open Positions,Data,Summary,Stocks,CHF,NESN,50,1,95.00,4750.00,108.24,5412.00,662.00,
+Open Positions,Data,Summary,Stocks,USD,MSFT,25,1,320.00,8000.00,376.04,9401.00,1401.00,
+Open Positions,Total,,,,,,,,,,34066.00,,
+Trades,Header,DataDiscriminator,Asset Category,Currency,Symbol,Date/Time,Quantity,T. Price,C. Price,Proceeds,Comm/Fee,Basis,Realized P/L,MTM P/L,Code
+Trades,Data,Order,Stocks,USD,AAPL,2024-03-15,50,171.00,192.53,-8550.00,-1.00,0,0,1076.50,O
+Trades,Data,Order,Stocks,USD,AAPL,2024-09-20,50,185.00,192.53,-9250.00,-1.00,0,0,376.50,O
+Trades,Data,Order,Stocks,CHF,NESN,2024-01-10,50,95.00,108.24,-4750.00,-5.00,0,0,662.00,O
+Trades,Data,Order,Stocks,USD,MSFT,2024-06-01,25,320.00,376.04,-8000.00,-1.00,0,0,1401.00,O
+Dividends,Header,Currency,Date,Description,Amount
+Dividends,Data,USD,2024-02-15,AAPL(US0378331005) Cash Dividend USD 0.24 per Share (Ordinary Dividend),24.00
+Dividends,Data,USD,2024-05-16,AAPL(US0378331005) Cash Dividend USD 0.25 per Share (Ordinary Dividend),12.50
+Dividends,Data,CHF,2024-04-22,NESN(CH0038863350) Cash Dividend CHF 3.00 per Share (Ordinary Dividend),150.00
+Dividends,Data,USD,2024-06-13,MSFT(US5949181045) Cash Dividend USD 0.75 per Share (Ordinary Dividend),18.75
+Dividends,Data,Total,,,205.25
+Withholding Tax,Header,Currency,Date,Description,Amount,Code
+Withholding Tax,Data,USD,2024-02-15,AAPL(US0378331005) Cash Dividend USD 0.24 per Share - US Tax,-3.60,
+Withholding Tax,Data,USD,2024-05-16,AAPL(US0378331005) Cash Dividend USD 0.25 per Share - US Tax,-1.88,
+Withholding Tax,Data,CHF,2024-04-22,NESN(CH0038863350) Cash Dividend CHF 3.00 per Share - CH Tax,-52.50,
+Withholding Tax,Data,USD,2024-06-13,MSFT(US5949181045) Cash Dividend USD 0.75 per Share - US Tax,-2.81,
+Withholding Tax,Data,Total,,,-60.79,
+Interest,Header,Currency,Date,Description,Amount
+Interest,Data,USD,2024-07-05,USD Credit Interest for Jun-2024,12.34
+Fees,Header,Subtitle,Currency,Date,Description,Amount
+Fees,Data,Other Fees,USD,2024-12-31,IBKR Activity Fee,-10.00
+Cash Report,Header,Currency Summary,Currency,Total,Securities,Futures
+Cash Report,Data,Ending Cash,USD,5432.10,5432.10,0
+Cash Report,Data,Ending Cash,CHF,1234.56,1234.56,0
+Cash Report,Data,Ending Cash,Base Currency Summary,6789.00,6789.00,0
