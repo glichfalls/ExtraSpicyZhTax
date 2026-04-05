@@ -10,8 +10,15 @@
 
 # IDE
 .idea/
+.DS_Store
 
 # Data files
 /data/kursliste/
 /data/input/
 /data/output/
+
+###> phpunit/phpunit ###
+/phpunit.xml
+/.phpunit.cache/
+*/.phpunit.result.cache
+###< phpunit/phpunit ###
